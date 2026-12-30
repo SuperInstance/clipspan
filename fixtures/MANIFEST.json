@@ -1,0 +1,152 @@
+{
+  "budget": {
+    "bytes": 2097152,
+    "files": 8
+  },
+  "corpus": [
+    {
+      "artifact_bytes": 97335,
+      "artifact_sha256": "9d146f39745d320e1ed881c09daa4d31aed4fb06547f6869bb57fdfddc87e951",
+      "artifact_url": "https://accad.osu.edu/sites/accad.osu.edu/files/swagger_BVH.ZIP",
+      "attribution": "Open Motion Project by ACCAD/The Ohio State University, licensed under a Creative Commons Attribution 3.0 Unported License.",
+      "available": true,
+      "bytes": 3014182,
+      "content_length": "97335",
+      "content_type": "application/zip",
+      "dest": "accad_swagger.bvh",
+      "fetched": "2026-12-30",
+      "id": "accad_swagger",
+      "license": "Creative Commons Attribution 3.0 Unported (CC BY 3.0)",
+      "license_url": "https://accad.osu.edu/research/motion-lab/mocap-system-and-data",
+      "member": "swagger.bvh",
+      "note": "Motion capture from the ACCAD Open Motion Project.",
+      "sha256": "a6d71b2bb754a5dce869dd1e47b2eb370afa135a4ed6a2b2e671603781027cf0",
+      "status": 200,
+      "url": "https://accad.osu.edu/sites/accad.osu.edu/files/swagger_BVH.ZIP"
+    },
+    {
+      "artifact_bytes": 181817,
+      "artifact_sha256": "5d6093360ace16d873f96c43be822bd88ea09e8a7f65b3e9df78b9f4be174e3c",
+      "artifact_url": "https://accad.osu.edu/sites/accad.osu.edu/files/quickwalk_BVH.ZIP",
+      "attribution": "Open Motion Project by ACCAD/The Ohio State University, licensed under a Creative Commons Attribution 3.0 Unported License.",
+      "available": true,
+      "bytes": 3091735,
+      "content_length": "181817",
+      "content_type": "application/zip",
+      "dest": "accad_quickwalk.bvh",
+      "fetched": "2026-12-30",
+      "id": "accad_quickwalk",
+      "license": "Creative Commons Attribution 3.0 Unported (CC BY 3.0)",
+      "license_url": "https://accad.osu.edu/research/motion-lab/mocap-system-and-data",
+      "member": "eric1.bvh",
+      "note": "A second ACCAD capture, with a different frame rate and channel layout.",
+      "sha256": "277302affa7714024497872af1766b0151747c5ee1a8025484166d9592111a6a",
+      "status": 200,
+      "url": "https://accad.osu.edu/sites/accad.osu.edu/files/quickwalk_BVH.ZIP"
+    },
+    {
+      "artifact_bytes": 407,
+      "artifact_sha256": "dcb13671cc3c71943f12f95f5b1dbc094fa5f3b1cb93017f347f32cc860213f2",
+      "artifact_url": "https://raw.githubusercontent.com/burtonageo/bvh_anim/master/data/test_simple.bvh",
+      "attribution": "test_simple.bvh from the bvh_anim repository by George Burton, MIT licensed.",
+      "available": true,
+      "bytes": 407,
+      "content_length": "407",
+      "content_type": "text/plain; charset=utf-8",
+      "dest": "bvh_anim_test_simple.bvh",
+      "fetched": "2026-12-30",
+      "id": "bvh_anim_test_simple",
+      "license": "MIT",
+      "license_url": "https://api.github.com/repos/burtonageo/bvh_anim",
+      "note": "A synthetic fixture authored in the repository that carries it.",
+      "sha256": "dcb13671cc3c71943f12f95f5b1dbc094fa5f3b1cb93017f347f32cc860213f2",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/burtonageo/bvh_anim/master/data/test_simple.bvh"
+    },
+    {
+      "artifact_bytes": 407,
+      "artifact_sha256": "41926d02e61d8726b20086dfb7b6a1ad31b617c95f5fccff8a511ee2c13548e0",
+      "artifact_url": "https://raw.githubusercontent.com/Azazel-Labs/polysmelt/main/tests/corpus/bvh/scale_channels/scale_channels.bvh",
+      "attribution": "scale_channels.bvh from the polysmelt repository by Azazel Labs LLC, MIT No Attribution.",
+      "available": true,
+      "bytes": 407,
+      "content_length": "407",
+      "content_type": "text/plain; charset=utf-8",
+      "dest": "polysmelt_scale_channels.bvh",
+      "fetched": "2026-12-30",
+      "id": "polysmelt_scale_channels",
+      "license": "MIT No Attribution",
+      "license_url": "https://raw.githubusercontent.com/Azazel-Labs/polysmelt/main/LICENSE",
+      "note": "The only corpus file with more than three channels on a joint.",
+      "sha256": "41926d02e61d8726b20086dfb7b6a1ad31b617c95f5fccff8a511ee2c13548e0",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/Azazel-Labs/polysmelt/main/tests/corpus/bvh/scale_channels/scale_channels.bvh"
+    }
+  ],
+  "downloaded_bytes": 279966,
+  "downloaded_files": 4,
+  "evidence": [
+    {
+      "checked": "2026-12-30",
+      "found": true,
+      "id": "accad_licence",
+      "quote": "3: txt Performance 4: txt Performance 5: txt Performance 6: txt Open Motion Project by ACCAD/The Ohio State University is licensed under a Creative Commons Attribution 3.0 Unported License . Research Expand sidebar Research Gallery Awards, Screenings and Performances Lectures and Publications Motion Lab Research in Motion Lab MoCap Syste",
+      "status": 200,
+      "url": "https://accad.osu.edu/research/motion-lab/mocap-system-and-data"
+    },
+    {
+      "checked": "2026-12-30",
+      "found": true,
+      "id": "polysmelt_licence",
+      "quote": "MIT No Attribution Copyright 2026 Azazel Labs LLC Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/Azazel-Labs/polysmelt/main/LICENSE"
+    },
+    {
+      "checked": "2026-12-30",
+      "found": true,
+      "id": "bvh_anim_licence",
+      "quote": "ile parser\" keywords = [\"bvh\", \"biovision\", \"parser\", \"animation\", \"skeletal\"] categories = [\"rendering::data-formats\"] license = \"MIT\" exclude = [\"./fuzz\", \"./data\"] [dependencies] bstr = \"0.2\" lexical = \"5.2\" nom = \"6\" smallvec = \"1.5\" [dev-dependencies] pretty_assertions = \"0.6.1\" glutin = \"0.26\" gl = \"0.14\" nalgebra = \"0.23\"",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/burtonageo/bvh_anim/master/Cargo.toml"
+    }
+  ],
+  "fetched": "2026-12-30",
+  "probes": [
+    {
+      "checked": "2026-12-30",
+      "content_length": "1468515354",
+      "content_type": "application/octet-stream",
+      "id": "100style",
+      "reason": "licence-clean (CC BY 4.0) but 1.47 GB, outside the declared corpus budget",
+      "status": 200,
+      "url": "https://zenodo.org/api/records/8127870/files/100STYLE.zip/content"
+    },
+    {
+      "checked": "2026-12-30",
+      "content_length": "2885370",
+      "content_type": null,
+      "id": "sfu_nus",
+      "reason": "free for research only; not a redistribution grant",
+      "status": 200,
+      "url": "https://mocap.cs.sfu.ca/nusmocap/0005_Walking001.bvh"
+    },
+    {
+      "checked": "2026-12-30",
+      "content_length": "763933",
+      "content_type": "text/plain; charset=utf-8",
+      "id": "threejs_pirouette",
+      "reason": "CMU-derived example; the licence chain of the example asset is incomplete",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/bvh/pirouette.bvh"
+    },
+    {
+      "checked": "2026-12-30",
+      "error": "<urlopen error timed out>",
+      "id": "cmu_live",
+      "reason": "the live host did not answer on the fetch date",
+      "status": null,
+      "url": "https://mocap.cs.cmu.edu/"
+    }
+  ]
+}

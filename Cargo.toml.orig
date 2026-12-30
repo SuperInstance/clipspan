@@ -1,0 +1,38 @@
+[package]
+name = "clipspan"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "FK-chain interval propagation: certified end-effector boxes for BVH clips via exact rational rotations + interval trig; containment verified against 50-digit mpmath ground truth."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SuperInstance/clipspan"
+homepage = "https://crates.io/crates/clipspan"
+documentation = "https://docs.rs/clipspan"
+readme = "README.md"
+keywords = ["animation", "certificate", "interval", "kinematics", "bvh"]
+categories = ["game-development", "algorithms"]
+
+[lib]
+name = "clipspan"
+path = "src/lib.rs"
+
+[[bin]]
+name = "clipspan-certify"
+path = "src/bin/certify.rs"
+
+[dependencies]
+bvh-canon = "0.1.0"
+rational-rotations = "0.1.2"
+interval-core = "0.1.2"
+pose-band-cert = "0.1.0"
+honest-core = "0.1.1"
+fidelity-cert = "0.1.1"
+motion-replay-cert = "0.1.0"
+
+[dev-dependencies]
+
+[profile.test]
+opt-level = 2
+
+[profile.release]
+overflow-checks = true
