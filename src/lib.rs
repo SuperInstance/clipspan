@@ -22,6 +22,8 @@
 //!   one.
 //! - [`fk`]: the recursion, per frame, and the clipspan union.
 //! - [`report`]: the certificates, the digests and the verdict.
+//! - [`stamp`]: the per-cell exercised/decorative stamp, and the stamped
+//!   document that carries it.
 //! - [`synth`]: seeded synthetic chains, written as BVH text.
 //!
 //! ## What the crate does not claim
@@ -64,6 +66,7 @@ pub mod qarith;
 pub mod qpolicy;
 pub mod report;
 pub mod rot;
+pub mod stamp;
 pub mod synth;
 pub mod trig;
 
@@ -77,6 +80,7 @@ pub use crate::report::{
     REPORT_SCHEMA,
 };
 pub use crate::rot::{Axis, IMat3};
+pub use crate::stamp::{CellId, CellStamp, CellStampEntry, STAMP_SCHEMA};
 pub use crate::trig::{sin_cos, MAX_ANGLE_Q, ONE, TRIG_BITS};
 
 #[cfg(doctest)]

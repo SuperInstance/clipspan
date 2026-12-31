@@ -20,7 +20,23 @@ unlabelled file unit.
 * the digest of the declared inputs — the clip's canonical digest from
   `bvh-canon` and the band table's digest from `pose-band-cert`;
 * `honest-core` certificates for each axis of the clipspan, and a verdict
-  from `honest-core`'s closed vocabulary.
+  from `honest-core`'s closed vocabulary;
+* a per-cell **stamp** — `exercised`, `decorative` or `unknown` — in a
+  separate document, so the report's own bytes never change.
+
+## The stamp
+
+A box that contains every point it is asked about proves nothing. Each
+certification can therefore carry a stamp saying whether its box excluded
+anything: `exercised` when an exclusion probe pushed the end-effector
+outside the certified box on at least one frame, `decorative` when it did
+not, and `unknown` when no counts were supplied. Certificates carry an
+exercised/decorative stamp supplied from campaign exclusion counts (frames
+excluded over frames probed): the crate classifies them and does not run the
+probe itself, because
+it has no independent forward-kinematics oracle to measure against. The
+stamp travels in its own document, `ClipspanReport::stamp_json()`, so the
+report's serialized bytes are exactly what they were.
 
 ## How
 
@@ -47,7 +63,8 @@ The measured results, including what failed and what was fixed, are in
 
 ## Gates
 
-`#![forbid(unsafe_code)]`, no `f32` or `f64` in `src/`, MSRV 1.70,
+`#![forbid(unsafe_code)]`, no `f32` or `f64` in `src/` at all — the stamp
+carries two `u64` counts and performs no arithmetic on them — MSRV 1.70,
 goldens pinned by SHA-256, family crates by version only.
 
 ## Licence

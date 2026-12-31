@@ -19,7 +19,7 @@ checksum = "ed23795d038406f877aa96eff3c2bcd6cb24ffb5d86da2eea5671761bfecdb9c"
 
 [[package]]
 name = "clipspan"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bvh-canon",
  "fidelity-cert",
@@ -41,9 +41,9 @@ dependencies = [
 
 [[package]]
 name = "honest-core"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f3d325b6a773a0ed43282a9b6b60542d75b53ab79daadeb39ad3c53bae20c0ad"
+checksum = "1fadb8ae8566dec99ffaa2a59133844d53e8469182cc49fe32cc7471af01001f"
 
 [[package]]
 name = "interval-core"

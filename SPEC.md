@@ -76,7 +76,8 @@ interpolate to inside the band. This is the claim L4's degraded mode needs.
 | pi | `2^PI_BITS`, `PI_BITS = 62` | the continued-fraction bracket of §5.1 |
 
 Every endpoint is an `i128` integer carried in an `interval_core::Interval`.
-No `f32`, no `f64`, no `unsafe`, anywhere in `src/`.
+No `f32`, no `f64`, no `unsafe`, anywhere in `src/` — including the
+stamp of §13's amendment 3, which carries two `u64` counts and no float.
 
 Declared limits, refused rather than rounded:
 `MAX_ANGLE_Q = 2^40` (angle endpoints, in angle Q units) and
@@ -276,7 +277,8 @@ both reported:
   deepest joint's X rotation perturbed by +10 degrees. The fraction of frames
   in which the perturbed position falls **outside** the certified box is
   reported. If that fraction is zero, the enclosure is decorative and the
-  lane says so loudly.
+  lane says so loudly. A certified cell can carry that measurement as a
+  stamp, which §13's amendment 3 declares.
 
 ## 11. Enclosure cost
 
@@ -290,7 +292,7 @@ measured on real data instead of argued.
 | gate | rule |
 |---|---|
 | `#![forbid(unsafe_code)]` | present; no `unsafe` in `src/` |
-| no floats in a decision path | `#![deny(clippy::float_arithmetic)]`; no `f32`/`f64` in `src/` |
+| no floats in a decision path | `#![deny(clippy::float_arithmetic)]`; no `f32`/`f64` in `src/` at all — the stamp holds two `u64` counts (amendment 3) |
 | MSRV | `rust-version = "1.70"`; `cargo +1.70 test` with `Cargo.lock` moved aside, restored byte-identically |
 | `cargo test` / `cargo test --release` | green |
 | `cargo clippy --all-targets -- -D warnings` | clean |
@@ -319,6 +321,33 @@ measured on real data instead of argued.
    in the rotation column's unit, `rule: None`. Reason: §11's enclosure cost
    needs a digest-bound carrier; it is measured, not composed, so it binds
    the same way the axis widths do.
+
+3. **§10's width gate gains a per-cell stamp, and the stamp is an
+   input.** A certified cell can carry a stamp that says whether its box
+   excluded anything: `exercised` when the exclusion probe pushed the
+   end-effector outside the certified box on at least one frame,
+   `decorative` when it did not, and `unknown` when no fraction was
+   measured. The crate does **not** run the probe. It has no independent
+   forward-kinematics oracle — §9's oracle is a separate program at fifty
+   decimal digits — so an in-crate probe would recompute the end-effector
+   with the same intervals that produced the box under test, and outward
+   enclosures are wide by construction: such a probe finds fewer exclusions
+   than the campaign's oracle does, and can read an exercising cell as
+   decorative or the reverse. The measured exclusion counts are therefore an
+   **input** — frames excluded over frames probed, two `u64` integers —
+   and the crate classifies them: zero excluded is `decorative`, a positive
+   count no greater than the count probed is `exercised` carrying both,
+   and an absent, zero-denominator or more-excluded-than-probed pair is
+   `unknown`. A zero denominator is never read as zero exclusions.
+   The stamp is additive: `ClipspanReport::to_json()` is unchanged byte for
+   byte — the goldens of §12 pin it — and the stamp travels in a separate
+   document, `ClipspanReport::stamp_json()`, that carries the report's own
+   fields plus a `stamps` array. The identity of a cell is the report's own
+   digests: `chain_digest` binds the path, `bands_digest` the band table,
+   `clip_digest` the clip, so a stamp aligns to a certification without this
+   crate inventing an identifier. The stamp carries no float at all: it is a
+   pair of integers, the crate computes nothing with it and asserts no
+   bound with it, and §3 stands exactly as written.
 
 A sign bug in `exact::rot3_matrix`'s diagonal entries (found by the new
 `tests/exact.rs` before the campaign ran, fixed before any containment cell
