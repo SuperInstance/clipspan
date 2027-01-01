@@ -19,7 +19,7 @@ checksum = "ed23795d038406f877aa96eff3c2bcd6cb24ffb5d86da2eea5671761bfecdb9c"
 
 [[package]]
 name = "clipspan"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "bvh-canon",
  "fidelity-cert",

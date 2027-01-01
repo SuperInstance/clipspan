@@ -216,7 +216,8 @@ Also fixed, same pass: two clippy `-D warnings` errors the prior agent left
 (`type_complexity` in `pi.rs`, `needless_range_loop` in `rot.rs`), and
 `cargo fmt` had never been run. `Cargo.toml` claimed the `no-std` category
 while `error.rs` implements `std::error::Error`; the category was removed
-and `publish = false` added (the lane does not publish).
+and `publish = false` added (the lane does not publish). The crate was
+subsequently root-gated and published as 0.1.0, then 0.1.1, on crates.io.
 
 ## 8. honest-core friction — adding to L2's strains
 
@@ -286,7 +287,7 @@ measurements, L4's degraded mode must:
 
 | gate | result |
 |---|---|
-| `cargo test` | 55 tests + 1 doctest, 0 failed (6 chain, 5 exact, 11 fk, 4 goldens, 7 qpolicy, 4 report, 6 synth, 12 trig, 1 doc) |
+| `cargo test` | 55 tests + 1 doctest, 0 failed (6 chain, 5 exact, 11 fk, 4 goldens, 7 qpolicy, 4 report, 6 synth, 12 trig, 1 doc). Published 0.1.1 added 13 stamp tests; re-measured baseline is 69/69 (68 integration + 1 doctest) |
 | `cargo test --release` | same, 0 failed |
 | `cargo clippy --all-targets -- -D warnings` | clean (after fixing 2 inherited lints) |
 | `cargo fmt --check` | clean (after first-ever `cargo fmt`) |
@@ -297,7 +298,7 @@ measurements, L4's degraded mode must:
 | dependencies | 7 family crates by version only; no path dependencies, no git remotes |
 | corpus | fetched by `tools/fetch_fixtures.py`, never vendored; sha256s re-verified before the campaign; `fixtures/` git-ignored |
 | containment | 182 cells, 262,704 frame checks, 0 misses; `tools/containment.py` exit 0 |
-| publish | `publish = false` in `Cargo.toml`; nothing published |
+| publish | lane working tree had `publish = false`; subsequently root-gated and published as 0.1.0 then 0.1.1 on crates.io. Packaging patch 0.1.2 ships `LICENSE-MIT` and `LICENSE-APACHE`; no behavior change |
 
 ## 11. Amendments (repeated from SPEC.md §13)
 

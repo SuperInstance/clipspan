@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.1.1 — staged, not published
+## 0.1.2 — license texts
+
+### Added
+
+- `LICENSE-MIT` and `LICENSE-APACHE` (Copyright (c) 2026 Casey DiGennaro /
+  SuperInstance). The manifest license field stays `MIT OR Apache-2.0`.
+  No behavior changed.
+
+## 0.1.1 — published
 
 ### Added
 

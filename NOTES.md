@@ -107,9 +107,10 @@ Consequences kept honest:
 
 ## 5. Staging status
 
-This tree is a staged build: `publish = false` is set in `Cargo.toml`, so
-nothing is published from here by accident. `cargo publish` refuses a crate
-marked that way; remove the line to publish.
+The 0.1.1 tree was a staged build with `publish = false` in the working
+`Cargo.toml`. That version was subsequently root-gated and published as
+**0.1.1** on crates.io; the published manifest has `publish = true`. This
+packaging patch is **0.1.2** and ships `LICENSE-MIT` and `LICENSE-APACHE`.
 
 Note that `cargo package` refuses a source tree that already contains
 `Cargo.toml.orig` — cargo generates that file itself when it packages. It
